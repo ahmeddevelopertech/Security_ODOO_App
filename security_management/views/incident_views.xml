@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_security_incident_tree" model="ir.ui.view">
+        <field name="name">security.incident.tree</field>
+        <field name="model">security.incident</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="severity == 'critical'" decoration-warning="severity == 'high'">
+                <field name="name"/>
+                <field name="site_id"/>
+                <field name="incident_date"/>
+                <field name="incident_type"/>
+                <field name="severity"/>
+                <field name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_security_incident_form" model="ir.ui.view">
+        <field name="name">security.incident.form</field>
+        <field name="model">security.incident</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="reported,investigating,resolved,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="site_id"/>
+                            <field name="incident_type"/>
+                            <field name="severity"/>
+                        </group>
+                        <group>
+                            <field name="incident_date"/>
+                            <field name="is_client_notified"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="description" string="Incident Details">
+                            <group>
+                                <field name="description"/>
+                                <field name="action_taken"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_security_incident" model="ir.actions.act_window">
+        <field name="name">Incidents</field>
+        <field name="res_model">security.incident</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_security_incident"
+              name="Incidents"
+              parent="menu_security_ops_root"
+              action="action_security_incident"
+              sequence="30"/>
+</odoo>

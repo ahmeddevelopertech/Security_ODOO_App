@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_security_shift_template_tree" model="ir.ui.view">
+        <field name="name">security.shift.template.tree</field>
+        <field name="model">security.shift.template</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="name"/>
+                <field name="start_time" widget="float_time"/>
+                <field name="end_time" widget="float_time"/>
+                <field name="duration" widget="float_time"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_security_shift_template" model="ir.actions.act_window">
+        <field name="name">Shift Templates</field>
+        <field name="res_model">security.shift.template</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_security_shift_template"
+              name="Shift Templates"
+              parent="menu_security_config_root"
+              action="action_security_shift_template"
+              sequence="20"/>
+</odoo>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_inherit_security" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.security</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='public']" position="after">
+                <page name="security_details" string="Security Information">
+                    <group>
+                        <group string="Identification">
+                            <field name="is_security_guard"/>
+                            <field name="guard_code" invisible="not is_security_guard"/>
+                            <field name="security_license_no" invisible="not is_security_guard"/>
+                            <field name="license_expiry" invisible="not is_security_guard"/>
+                        </group>
+                        <group string="Physical Details">
+                            <field name="blood_group"/>
+                            <field name="height"/>
+                            <field name="weight"/>
+                        </group>
+                    </group>
+                    <group string="Status">
+                        <field name="is_on_blacklist" decoration-danger="is_on_blacklist"/>
+                        <field name="blacklist_reason" invisible="not is_on_blacklist"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_security_guards" model="ir.actions.act_window">
+        <field name="name">Security Guards</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="domain">[('is_security_guard', '=', True)]</field>
+        <field name="context">{'default_is_security_guard': True}</field>
+    </record>
+
+    <menuitem id="menu_security_guards"
+              name="Guards"
+              parent="menu_security_hr_root"
+              action="action_security_guards"
+              sequence="10"/>
+</odoo>

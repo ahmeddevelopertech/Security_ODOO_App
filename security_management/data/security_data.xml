@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Service Types -->
+        <record id="service_type_fixed" model="security.service.type">
+            <field name="name">Fixed Guarding</field>
+            <field name="code">FIX</field>
+        </record>
+        <record id="service_type_mobile" model="security.service.type">
+            <field name="name">Mobile Patrol</field>
+            <field name="code">MOB</field>
+        </record>
+        <record id="service_type_vip" model="security.service.type">
+            <field name="name">VIP Protection</field>
+            <field name="code">VIP</field>
+        </record>
+
+        <!-- Risk Levels -->
+        <record id="risk_low" model="security.risk.level">
+            <field name="name">Low</field>
+            <field name="color">10</field>
+        </record>
+        <record id="risk_medium" model="security.risk.level">
+            <field name="name">Medium</field>
+            <field name="color">2</field>
+        </record>
+        <record id="risk_high" model="security.risk.level">
+            <field name="name">High</field>
+            <field name="color">1</field>
+        </record>
+    </data>
+</odoo>

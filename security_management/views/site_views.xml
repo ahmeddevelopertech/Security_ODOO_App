@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_security_site_tree" model="ir.ui.view">
+        <field name="name">security.site.tree</field>
+        <field name="model">security.site</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="risk_level_id"/>
+                <field name="supervisor_id"/>
+                <field name="is_24_7"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_security_site_form" model="ir.ui.view">
+        <field name="name">security.site.form</field>
+        <field name="model">security.site</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Site Name..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="customer_info" string="Customer Information">
+                            <field name="partner_id"/>
+                            <field name="site_manager_id"/>
+                            <field name="phone"/>
+                            <field name="address"/>
+                        </group>
+                        <group name="ops_info" string="Operations">
+                            <field name="risk_level_id"/>
+                            <field name="operation_manager_id"/>
+                            <field name="supervisor_id"/>
+                            <field name="is_24_7"/>
+                            <field name="gps_coordinates"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="posts" string="Guard Posts">
+                            <field name="post_ids">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="post_type"/>
+                                    <field name="required_guards"/>
+                                    <field name="is_critical"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page name="instructions" string="Site Instructions">
+                            <field name="instructions"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_security_site" model="ir.actions.act_window">
+        <field name="name">Customer Sites</field>
+        <field name="res_model">security.site</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_security_sites"
+              name="Sites"
+              parent="menu_security_clients_root"
+              action="action_security_site"
+              sequence="10"/>
+</odoo>

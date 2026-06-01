@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Main Menu -->
+    <menuitem id="menu_security_root"
+              name="Security Services"
+              web_icon="security_management,static/description/icon.png"
+              sequence="10"/>
+
+    <!-- Sales Menu -->
+    <menuitem id="menu_security_sales_root"
+              name="Sales"
+              parent="menu_security_root"
+              sequence="10"/>
+
+    <!-- Operations Menu -->
+    <menuitem id="menu_security_ops_root"
+              name="Operations"
+              parent="menu_security_root"
+              sequence="20"/>
+
+    <!-- Clients & Sites Menu -->
+    <menuitem id="menu_security_clients_root"
+              name="Clients &amp; Sites"
+              parent="menu_security_root"
+              sequence="30"/>
+
+    <!-- HR Security Menu -->
+    <menuitem id="menu_security_hr_root"
+              name="HR Security"
+              parent="menu_security_root"
+              sequence="40"/>
+
+    <!-- Configuration Menu -->
+    <menuitem id="menu_security_config_root"
+              name="Configuration"
+              parent="menu_security_root"
+              sequence="100"/>
+</odoo>

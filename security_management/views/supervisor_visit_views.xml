@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_security_supervisor_visit_tree" model="ir.ui.view">
+        <field name="name">security.supervisor.visit.tree</field>
+        <field name="model">security.supervisor.visit</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="supervisor_id"/>
+                <field name="site_id"/>
+                <field name="visit_time"/>
+                <field name="score" widget="priority"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_security_supervisor_visit_form" model="ir.ui.view">
+        <field name="name">security.supervisor.visit.form</field>
+        <field name="model">security.supervisor.visit</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="supervisor_id"/>
+                            <field name="site_id"/>
+                        </group>
+                        <group>
+                            <field name="visit_time"/>
+                            <field name="score" widget="priority"/>
+                        </group>
+                    </group>
+                    <group string="Inspection Checklist">
+                        <group>
+                            <field name="guards_present"/>
+                            <field name="uniform_ok"/>
+                        </group>
+                        <group>
+                            <field name="equipment_ok"/>
+                            <field name="site_log_updated"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="observations" string="Observations &amp; Feedback">
+                            <group>
+                                <field name="observations"/>
+                                <field name="client_feedback"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_security_supervisor_visit" model="ir.actions.act_window">
+        <field name="name">Supervisor Visits</field>
+        <field name="res_model">security.supervisor.visit</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_security_supervisor_visit"
+              name="Supervisor Visits"
+              parent="menu_security_ops_root"
+              action="action_security_supervisor_visit"
+              sequence="40"/>
+</odoo>

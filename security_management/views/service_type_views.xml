@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_security_service_type_tree" model="ir.ui.view">
+        <field name="name">security.service.type.tree</field>
+        <field name="model">security.service.type</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_security_service_type" model="ir.actions.act_window">
+        <field name="name">Service Types</field>
+        <field name="res_model">security.service.type</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_security_service_type"
+              name="Service Types"
+              parent="menu_security_config_root"
+              action="action_security_service_type"
+              sequence="10"/>
+</odoo>

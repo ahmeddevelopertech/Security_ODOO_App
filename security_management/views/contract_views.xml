@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_security_contract_tree" model="ir.ui.view">
+        <field name="name">security.contract.tree</field>
+        <field name="model">security.contract</field>
+        <field name="arch" type="xml">
+            <tree decoration-info="state == 'draft'" decoration-success="state == 'active'" decoration-warning="state == 'mobilization'">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="monthly_value" sum="Total Monthly Revenue"/>
+                <field name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_security_contract_form" model="ir.ui.view">
+        <field name="name">security.contract.form</field>
+        <field name="model">security.contract</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_mobilize" string="Start Mobilization" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_activate" string="Activate Contract" type="object" class="oe_highlight" invisible="state != 'mobilization'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,mobilization,active,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="client_info" string="Client Information">
+                            <field name="partner_id"/>
+                            <field name="sale_order_id"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group name="dates" string="Contract Period">
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="renewal_date"/>
+                            <field name="operation_manager_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="lines" string="Deployed Sites &amp; Services">
+                            <field name="contract_line_ids">
+                                <tree editable="bottom">
+                                    <field name="site_id"/>
+                                    <field name="service_type_id"/>
+                                    <field name="guards_count"/>
+                                    <field name="shift_hours"/>
+                                    <field name="monthly_price" sum="Total"/>
+                                </tree>
+                            </field>
+                            <group class="oe_subtotal_footer oe_right">
+                                <field name="monthly_value" class="oe_subtotal_footer_separator"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_security_contract" model="ir.actions.act_window">
+        <field name="name">Security Contracts</field>
+        <field name="res_model">security.contract</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_security_contract"
+              name="Contracts"
+              parent="menu_security_sales_root"
+              action="action_security_contract"
+              sequence="30"/>
+</odoo>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_security_cost_sheet_tree" model="ir.ui.view">
+        <field name="name">security.cost.sheet.tree</field>
+        <field name="model">security.cost.sheet</field>
+        <field name="arch" type="xml">
+            <tree decoration-info="state == 'draft'" decoration-success="state == 'approved'">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="survey_id"/>
+                <field name="guards_count"/>
+                <field name="suggested_price" sum="Total Price"/>
+                <field name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_security_cost_sheet_form" model="ir.ui.view">
+        <field name="name">security.cost.sheet.form</field>
+        <field name="model">security.cost.sheet</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" string="Approve" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="inputs" string="Operational Inputs">
+                            <field name="survey_id"/>
+                            <field name="partner_id"/>
+                            <field name="guards_count"/>
+                            <field name="replacement_factor"/>
+                        </group>
+                        <group name="costs" string="Unit Costs (Monthly)">
+                            <field name="guard_salary"/>
+                            <field name="insurance_cost"/>
+                            <field name="uniform_cost"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group name="overhead" string="Overhead &amp; Margin">
+                            <field name="admin_overhead_perc"/>
+                            <field name="margin_perc"/>
+                        </group>
+                        <group name="totals" string="Calculated Totals">
+                            <field name="total_labor_cost" decoration-bf="1"/>
+                            <field name="overhead_amount"/>
+                            <field name="margin_amount"/>
+                            <field name="suggested_price" class="oe_subtotal_footer_separator"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_security_cost_sheet" model="ir.actions.act_window">
+        <field name="name">Cost Sheets</field>
+        <field name="res_model">security.cost.sheet</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_security_cost_sheet"
+              name="Cost Sheets"
+              parent="menu_security_sales_root"
+              action="action_security_cost_sheet"
+              sequence="20"/>
+</odoo>

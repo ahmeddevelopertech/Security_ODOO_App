@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Pivot View for Contract Profitability -->
+    <record id="view_security_contract_pivot" model="ir.ui.view">
+        <field name="name">security.contract.pivot</field>
+        <field name="model">security.contract</field>
+        <field name="arch" type="xml">
+            <pivot string="Contract Analysis">
+                <field name="partner_id" type="row"/>
+                <field name="monthly_value" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Graph View for Incidents -->
+    <record id="view_security_incident_graph" model="ir.ui.view">
+        <field name="name">security.incident.graph</field>
+        <field name="model">security.incident</field>
+        <field name="arch" type="xml">
+            <graph string="Incidents by Type" type="pie">
+                <field name="incident_type"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Dashboard Action -->
+    <record id="action_security_dashboard" model="ir.actions.act_window">
+        <field name="name">Operations Dashboard</field>
+        <field name="res_model">security.contract</field>
+        <field name="view_mode">pivot,graph,tree</field>
+    </record>
+
+    <menuitem id="menu_security_dashboard"
+              name="Dashboard"
+              parent="menu_security_root"
+              action="action_security_dashboard"
+              sequence="1"/>
+</odoo>

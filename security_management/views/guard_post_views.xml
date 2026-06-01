@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_security_guard_post_tree" model="ir.ui.view">
+        <field name="name">security.guard.post.tree</field>
+        <field name="model">security.guard.post</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="site_id"/>
+                <field name="post_type"/>
+                <field name="required_guards"/>
+                <field name="is_critical"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_security_guard_post_form" model="ir.ui.view">
+        <field name="name">security.guard.post.form</field>
+        <field name="model">security.guard.post</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="site_id"/>
+                            <field name="post_type"/>
+                        </group>
+                        <group>
+                            <field name="required_guards"/>
+                            <field name="is_critical"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="instructions" string="Post Instructions">
+                            <field name="special_instructions"/>
+                        </page>
+                        <page name="equipment" string="Required Equipment">
+                            <field name="equipment_ids" widget="many2many_tags"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_security_guard_post" model="ir.actions.act_window">
+        <field name="name">Guard Posts</field>
+        <field name="res_model">security.guard.post</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_security_guard_post"
+              name="Guard Posts"
+              parent="menu_security_clients_root"
+              action="action_security_guard_post"
+              sequence="20"/>
+</odoo>

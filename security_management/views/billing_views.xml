@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_security_billing_batch_tree" model="ir.ui.view">
+        <field name="name">security.billing.batch.tree</field>
+        <field name="model">security.billing.batch</field>
+        <field name="arch" type="xml">
+            <tree decoration-info="state == 'draft'" decoration-success="state == 'confirmed'">
+                <field name="name"/>
+                <field name="month"/>
+                <field name="year"/>
+                <field name="date_invoice"/>
+                <field name="invoice_count"/>
+                <field name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_security_billing_batch_form" model="ir.ui.view">
+        <field name="name">security.billing.batch.form</field>
+        <field name="model">security.billing.batch</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_generate_invoices" string="Generate Monthly Invoices" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_invoices" type="object" class="oe_stat_button" icon="fa-pencil-square-o" invisible="invoice_count == 0">
+                            <field name="invoice_count" widget="statinfo" string="Invoices"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="month"/>
+                            <field name="year"/>
+                        </group>
+                        <group>
+                            <field name="date_invoice"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_security_billing_batch" model="ir.actions.act_window">
+        <field name="name">Monthly Billing Batches</field>
+        <field name="res_model">security.billing.batch</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_security_finance_root"
+              name="Finance &amp; Billing"
+              parent="menu_security_root"
+              sequence="50"/>
+
+    <menuitem id="menu_security_billing_batch"
+              name="Monthly Billing"
+              parent="menu_security_finance_root"
+              action="action_security_billing_batch"
+              sequence="10"/>
+</odoo>
